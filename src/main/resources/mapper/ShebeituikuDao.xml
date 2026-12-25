@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.ShebeituikuDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.ShebeituikuEntity" id="shebeituikuMap">
+        <result property="shebeimingcheng" column="shebeimingcheng"/>
+        <result property="tupian" column="tupian"/>
+        <result property="leixing" column="leixing"/>
+        <result property="fenlei" column="fenlei"/>
+        <result property="shuliang" column="shuliang"/>
+        <result property="gongyingshangmingcheng" column="gongyingshangmingcheng"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.ShebeituikuVO" >
+		SELECT * FROM shebeituiku  shebeituiku         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.ShebeituikuVO" >
+		SELECT  shebeituiku.* FROM shebeituiku  shebeituiku 	
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.ShebeituikuView" >
+
+		SELECT  shebeituiku.* FROM shebeituiku  shebeituiku 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.ShebeituikuView" >
+		SELECT * FROM shebeituiku  shebeituiku <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+</mapper>
